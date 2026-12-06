@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weight · Cuadro de Mando</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Weight Supermercados, S.L.">
+<meta property="og:title" content="Weight · Cuadro de Mando Integral">
+<meta property="og:description" content="Cuadro de Mando Integral y simulador de tesorería · Worth the Weight">
+<meta property="og:url" content="https://acristobalg114.github.io/weight/">
+<meta property="og:image" content="https://acristobalg114.github.io/weight/thumb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314532D'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='Arial' font-weight='700' font-size='18' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Cuadro de Mando Integral y simulador de tesorería de Weight Supermercados, S.L. · Worth the Weight">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+window.tailwind&&(tailwind.config={theme:{extend:{colors:{bg:'var(--bg)',card:'var(--card)',ink:'var(--ink)',muted:'var(--muted)',line:'var(--line)',forest:'var(--forest)',terra:'var(--terra)',slate:'var(--slate)',soft:'var(--soft)'},fontFamily:{display:['Plus Jakarta Sans','Inter','system-ui','sans-serif'],sans:['Inter','system-ui','sans-serif']}}}});
+</script>
+<style>
+/* VOICE: informe de consultoría estratégica / banca corporativa; sobrio y preciso.
+   IDEA: un estado financiero auditado: filetes finos, cifras alineadas al decimal.
+   PICTURE: gráficos limpios y monocromos; el semáforo es el único color vivo.
+   COLOUR/TYPE: alabastro, blanco, verde bosque #14532D; terracota solo en alertas. Plus Jakarta Sans + Inter.
+   LAYOUT: barra lateral gris piedra con filete; móvil con pestañas superiores. */
+:root{color-scheme:light;
+--bg:#F8F8F6;--card:#FFFFFF;--soft:#F3F4F2;--side:#F3F4F2;--hair:#F3F4F6;
+--ink:#1F2937;--muted:#6B7280;--line:#E5E7EB;
+--forest:#14532D;--terra:#9A3412;--slate:#64748B;--sand:#C8B58A;
+--ok:#15803D;--warn:#B45309;--bad:#B91C1C;--act:#ECFDF5;--actink:#065F46}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,.font-display{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;letter-spacing:-.02em;font-weight:600}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:17px!important;color:var(--ink)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.side{background:var(--side)}
+.navb{flex:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:6px;font-weight:500;font-size:14px;color:var(--ink);white-space:nowrap;border-left:2px solid transparent}
+.navb:hover{background:#E9EBE7}
+.navb[aria-current=page]{background:var(--act);color:var(--actink);border-left-color:var(--actink);font-weight:600}
+.navb svg{color:currentColor;opacity:.85}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.node:focus-visible,summary:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
+.btn{min-height:40px;padding:8px 14px;border-radius:6px;font-weight:500;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:var(--soft)}
+.btn.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 16%,transparent)}
+.g{color:var(--ok)}.a{color:var(--warn)}.r{color:var(--bad)}
+.pill{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:4px;background:color-mix(in srgb,currentColor 9%,transparent)}
+.kin{width:100%;font:500 15px Inter,sans-serif;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);min-height:40px;font-variant-numeric:tabular-nums;text-align:right}
+.kin:hover{border-color:#CBD5E1}
+input[type=range]{width:100%;accent-color:var(--forest);height:32px}
+.bar{height:4px;border-radius:2px;background:var(--hair);overflow:hidden}.bar>i{display:block;height:100%;background:currentColor;transition:width .4s}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+th{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.sub td{font-weight:600;border-top:1px solid var(--line)}
+tr.tot td{font-weight:700;border-top:1px solid var(--ink);border-bottom:3px double var(--ink);color:var(--ink)}
+.node{position:relative;z-index:1;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;cursor:pointer;text-align:left;min-height:60px;font-weight:500;font-size:13.5px;line-height:1.35;transition:border-color .2s,opacity .2s;width:100%;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.node:hover{border-color:var(--forest)}
+.node.sel{border-color:var(--forest);box-shadow:0 0 0 1px var(--forest)}
+.dim .node:not(.hl){opacity:.38}
+.edge{fill:none;stroke:#94A3B8;stroke-width:1.25;opacity:.6;transition:opacity .2s}
+.edge.hl{stroke:var(--forest);opacity:1;stroke-width:2}
+.view{display:none}.view.act{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.view.act{animation:none}.bar>i,.node{transition:none}}
+.chart{position:relative;height:300px}
+summary{list-style-position:inside}
+@media(max-width:640px){table{font-size:13px}.chart{height:240px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:8.5em;text-align:right}.stack td:first-child{padding-inline-start:0;text-align:left;font-weight:600}.stack td::before{content:attr(data-l);float:left;width:8em;margin-inline-start:-8.5em;text-align:left;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:2px}.stack td:first-child::before{display:none}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="lg:flex min-h-screen">
+<aside class="lg:w-64 lg:shrink-0 lg:h-screen lg:sticky lg:top-0 border-b lg:border-b-0 lg:border-r border-line side z-20 sticky top-0">
+  <div class="flex items-center gap-3 px-4 pt-5 pb-3 lg:pb-6 lg:border-b border-line lg:mb-4">
+    <div class="w-9 h-9 rounded-md flex items-center justify-center text-white font-display" style="background:var(--forest);font-size:18px">W</div>
+    <div><div class="font-display text-[17px] leading-tight" style="color:var(--forest)">Weight Supermercados</div><div class="text-[12px] text-muted">Worth the Weight · Zaragoza</div></div>
+  </div>
+  <nav class="flex lg:flex-col gap-1 px-3 pb-3 overflow-x-auto" id="nav">
+    <a class="navb" href="#dashboard" data-v="dashboard"><i data-lucide="layout-grid"></i>Cuadro de mando</a>
+    <a class="navb" href="#simulador" data-v="simulador"><i data-lucide="sliders-horizontal"></i>Simulador</a>
+    <a class="navb" href="#mapa" data-v="mapa"><i data-lucide="git-fork"></i>Mapa estratégico</a>
+    <a class="navb" href="#capex" data-v="capex"><i data-lucide="landmark"></i>Inversión y equilibrio</a>
+  </nav>
+  <div class="hidden lg:block px-4 mt-6 text-sm text-muted space-y-2">
+    <p><b class="text-ink">Weight Supermercados, S.L.</b><br>Granel sin envases de un solo uso · 100 m²<br>Plaza España · El Coso · Pl. de los Sitios, Zaragoza</p>
+    <p class="text-[13px]">Importes sin IVA. Datos de ejemplo editables.</p>
+  </div>
+</aside>
+
+<main class="flex-1 px-4 sm:px-6 lg:px-10 py-6 max-w-[1280px] w-full mx-auto">
+  <header class="flex flex-wrap items-end justify-between gap-4 mb-6 pb-5 border-b border-line">
+    <div>
+      <p class="lbl" id="crumb">Cuadro de Mando Integral</p>
+      <h1 class="text-[28px] sm:text-[36px] mt-1" style="color:var(--forest)" id="vtitle">Cuadro de mando</h1>
+    </div>
+    <button class="btn" id="reset"><i data-lucide="rotate-ccw"></i><span>Restaurar datos por defecto</span></button>
+  </header>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="view" id="v-dashboard">
+    <div class="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] mb-6">
+      <div class="box p-5">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <p class="lbl">Índice global de cumplimiento</p>
+            <p class="font-display font-semibold num" style="font-size:clamp(40px,6vw,56px);line-height:1.05;color:var(--forest)" id="gidx">–</p>
+            <p class="text-sm text-muted mt-1">Media del % de cumplimiento de los 16 indicadores (máx. 100 % cada uno).</p>
+          </div>
+          <div class="flex gap-3 text-center" id="counts"></div>
+        </div>
+        <div class="chart mt-3" style="height:260px"><canvas id="cRadar" aria-label="Cumplimiento por perspectiva"></canvas></div>
+      </div>
+      <div class="box p-5">
+        <div class="flex items-center gap-2 mb-3"><i data-lucide="triangle-alert" style="color:var(--terra)"></i><h2 class="text-xl">Alertas de desviación y acción correctiva</h2></div>
+        <div id="alerts" class="space-y-3 max-h-[440px] overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+    <p class="text-sm text-muted mb-3">Edita el <b>valor actual</b> o la <b>meta</b> de cualquier indicador: el semáforo, las alertas, el radar y el mapa estratégico se recalculan al instante. Verde ≥ 100 % · Ámbar 90–99 % · Rojo &lt; 90 %.</p>
+    <div class="grid gap-5 xl:grid-cols-2" id="persp"></div>
+  </section>
+
+  <!-- ============ SIMULADOR ============ -->
+  <section class="view" id="v-simulador">
+    <div class="flex flex-wrap gap-2 mb-4" id="scen">
+      <button class="btn" data-s="base"><i data-lucide="minus"></i>Escenario base</button>
+      <button class="btn" data-s="pes"><i data-lucide="trending-down"></i>Pesimista</button>
+      <button class="btn" data-s="opt"><i data-lucide="trending-up"></i>Optimista</button>
+    </div>
+    <div class="grid gap-5 lg:grid-cols-[340px_minmax(0,1fr)]">
+      <div class="box p-5 space-y-4 self-start" id="ctrls"></div>
+      <div class="space-y-5">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3" id="simk"></div>
+        <div id="icoWarn"></div>
+        <div class="box p-5">
+          <h2 class="text-xl mb-1">Tesorería a 12 meses</h2>
+          <p class="text-sm text-muted mb-3">Saldo de caja a fin de mes desde el colchón inicial de 13.500 €. Las barras rojas indican caja negativa.</p>
+          <div class="chart"><canvas id="cCash"></canvas></div>
+          <details class="mt-3"><summary class="cursor-pointer font-semibold text-forest py-2">Ver detalle de cobros y pagos</summary><div class="scroll mt-2" id="tCash"></div></details>
+        </div>
+        <div class="box p-5">
+          <h2 class="text-xl mb-1">Cuenta de resultados proyectada</h2>
+          <p class="text-sm text-muted mb-3">Ingresos, coste de ventas, gastos fijos y EBITDA por mes.</p>
+          <div class="chart"><canvas id="cPyg"></canvas></div>
+          <div class="scroll mt-4" id="tPyg"></div>
+          <details class="mt-3"><summary class="cursor-pointer font-semibold text-forest py-2">Ver P&amp;G mes a mes</summary><div class="scroll mt-2" id="tPygM"></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MAPA ============ -->
+  <section class="view" id="v-mapa">
+    <p class="text-muted mb-4">Pulsa un objetivo para ver su ficha y resaltar su cadena causa-efecto. El punto de color es el semáforo actual de su indicador.</p>
+    <div class="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+      <div class="box p-3 sm:p-5"><div id="map" class="relative"></div></div>
+      <div class="box p-5 self-start" id="ficha"></div>
+    </div>
+  </section>
+
+  <!-- ============ CAPEX ============ -->
+  <section class="view" id="v-capex">
+    <div class="grid gap-5 xl:grid-cols-[340px_minmax(0,1fr)] mb-5">
+      <div class="box p-5">
+        <h2 class="text-xl mb-1">Destino de los 100.000 € de capital</h2>
+        <p class="text-sm text-muted mb-2">5 socios × 20.000 € · 100 % fondos propios, sin deuda bancaria.</p>
+        <div class="chart" style="height:300px"><canvas id="cCapex"></canvas></div>
+      </div>
+      <div class="box p-5">
+        <h2 class="text-xl mb-3">Desglose de la inversión inicial</h2>
+        <div id="tCapex"></div>
+        <p class="text-[13px] text-muted mt-2">El enunciado indica 87.100 €, pero las partidas suman 86.500 €; con un colchón de tesorería de 13.500 € se cuadran exactamente los 100.000 €. Fianza, constitución y stock no se amortizan.</p>
+      </div>
+    </div>
+    <div class="grid gap-5 lg:grid-cols-3 mb-5">
+      <div class="box p-5">
+        <h2 class="text-xl mb-3">Estructura societaria</h2>
+        <div class="scroll" id="tSoc"></div>
+      </div>
+      <div class="box p-5 lg:col-span-2">
+        <h2 class="text-xl mb-1">Costes fijos mensuales</h2>
+        <p class="text-sm text-muted mb-3">Editables. Alimentan el simulador y el punto de equilibrio.</p>
+        <div class="grid sm:grid-cols-2 gap-3" id="fixed"></div>
+        <p class="mt-3 font-bold flex justify-between border-t border-line pt-3"><span>Total costes fijos (sin amortización)</span><span class="num" id="fixedTot"></span></p>
+      </div>
+    </div>
+    <div class="box p-5">
+      <h2 class="text-xl mb-1">Punto de equilibrio mensual de la tienda</h2>
+      <p class="text-sm text-muted mb-4">Ventas mínimas = Costes fijos ÷ Margen bruto %. Usa el margen y las ventas del simulador.</p>
+      <div class="grid gap-5 lg:grid-cols-[300px_minmax(0,1fr)]">
+        <div class="space-y-3" id="be"></div>
+        <div class="chart"><canvas id="cBe"></canvas></div>
+      </div>
+    </div>
+  </section>
+  <footer class="text-[13px] text-muted mt-8 pb-4">Weight Supermercados, S.L. · Simulador de control de gestión con datos de ejemplo para presentación académica. Los cambios se guardan en este navegador.</footer>
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const r2=x=>Math.round((x+Number.EPSILON)*100)/100;
+const fmtE=(v,d=2)=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'}).format(v);
+const fmtN=(v,d=0)=>new Intl.NumberFormat('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'}).format(v);
+const icons=()=>{try{window.lucide&&lucide.createIcons({attrs:{width:18,height:18,'stroke-width':1.5}})}catch(e){}};
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const css=(v,a)=>{probe.style.color=`var(${v})`;let c=getComputedStyle(probe).color;if(a!=null)c=c.replace(/^rgba?\(([^,]+),([^,]+),([^,)]+).*$/,`rgba($1,$2,$3,${a})`);return c};
+const MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const P={fin:{n:'Financiera',ic:'trending-up'},cli:{n:'Clientes · Intimidad con la clientela',ic:'users'},pro:{n:'Procesos internos',ic:'workflow'},apr:{n:'Aprendizaje y crecimiento',ic:'graduation-cap'}};
+
+const CAPEX=[
+ {n:'Fianza, garantía y primer mes de local',v:6000,vu:0},
+ {n:'Obra de adecuación del local',v:18000,vu:10},
+ {n:'Mobiliario de granel (silos, dispensadores)',v:15000,vu:10},
+ {n:'Equipo de frío y mostrador de frescos',v:20000,vu:8},
+ {n:'Básculas homologadas, TPV y software de fidelización',v:5000,vu:5},
+ {n:'Envases retornables',v:2000,vu:3},
+ {n:'Constitución, licencias y registro sanitario',v:4000,vu:0},
+ {n:'Web de pedidos online y branding',v:4500,vu:3},
+ {n:'Stock inicial',v:12000,vu:0},
+ {n:'Colchón inicial de tesorería',v:13500,vu:0,cash:1}];
+const AMORT=r2(CAPEX.reduce((s,c)=>s+(c.vu?c.v/(c.vu*12):0),0));
+
+const DEF={
+ kpis:[
+  {id:'ventas',p:'fin',n:'Ventas mensuales totales',u:'€',a:31000,m:32000,d:1,o:'F2',c:'Explotar',act:'Campaña de captación en Plaza España y El Coso; impulsar pedidos online con envases retornables.'},
+  {id:'margen',p:'fin',n:'Margen bruto medio',u:'%',a:38,m:40,d:1,o:'F3',c:'Corregir',act:'Compras agrupadas con proveedores locales y revisión de precios en referencias de alta rotación.'},
+  {id:'ebitda',p:'fin',n:'EBITDA mensual',u:'€',a:1980,m:2500,d:1,o:'F3',c:'Corregir',act:'Revisar gastos fijos no esenciales y priorizar líneas de mayor margen (frescos y Horeca).'},
+  {id:'ticket',p:'fin',n:'Ticket medio en tienda',u:'€',a:24.5,m:27,d:1,o:'F1',c:'Explotar',act:'Venta cruzada desde el mostrador de frescos y packs de receta de aprovechamiento.'},
+  {id:'recur',p:'cli',n:'Recurrencia de compra (30 días)',u:'%',a:52,m:60,d:1,o:'C1',c:'Corregir',act:'Activar talleres mensuales de cocina de aprovechamiento y campaña WhatsApp de producto de temporada.'},
+  {id:'tarjeta',p:'cli',n:'Tarjetas de fidelización activas',u:'nº',a:540,m:600,d:1,o:'C1',c:'Explotar',act:'Alta de tarjeta en caja con envase retornable de regalo y registro de taras en el primer uso.'},
+  {id:'nps',p:'cli',n:'NPS (índice de recomendación)',u:'pts',a:62,m:60,d:1,o:'C2',c:'Mantener',act:'Mantener trato personalizado, recetas semanales y respuesta a quejas en 48 h.'},
+  {id:'horeca',p:'cli',n:'Clientes Horeca activos',u:'nº',a:11,m:12,d:1,o:'C3',c:'Explotar',act:'Ruta comercial por bares y restaurantes del Casco y El Coso con muestras de producto local.'},
+  {id:'merma',p:'pro',n:'Merma de frescos sobre ventas',u:'%',a:4.2,m:3,d:-1,o:'P1',c:'Corregir',act:'Formación en producto fresco, pedidos ajustados a demanda y recetas de aprovechamiento con excedentes.'},
+  {id:'pesaje',p:'pro',n:'Tiempo medio de pesaje y cobro',u:'s',a:95,m:90,d:-1,o:'P1',c:'Corregir',act:'Taras guardadas en la tarjeta y básculas conectadas al TPV para evitar dobles pesadas.'},
+  {id:'envases',p:'pro',n:'Retorno de envases (online)',u:'%',a:86,m:85,d:1,o:'P2',c:'Mantener',act:'Mantener el depósito por envase y la recogida en la siguiente entrega.'},
+  {id:'pmc',p:'pro',n:'Periodo medio de cobro Horeca',u:'días',a:38,m:30,d:-1,o:'P3',c:'Afrontar',act:'Descuento del 2 % por pronto pago, domiciliación SEPA y límite de crédito por cliente.'},
+  {id:'formacion',p:'apr',n:'Formación por persona (trimestre)',u:'h',a:11,m:12,d:1,o:'A1',c:'Corregir',act:'Formación con proveedores de carne y pescado y reciclaje de manipulador de alimentos.'},
+  {id:'clima',p:'apr',n:'Satisfacción del equipo',u:'/10',a:8.2,m:8,d:1,o:'A1',c:'Mantener',act:'Mantener reuniones quincenales y rotación de tareas entre socios.'},
+  {id:'crm',p:'apr',n:'Tickets identificados con tarjeta',u:'%',a:58,m:65,d:1,o:'A2',c:'Corregir',act:'Puntos dobles al identificarse en caja y formación del equipo en el CRM.'},
+  {id:'local',p:'apr',n:'Compras a proveedores locales (<100 km)',u:'%',a:64,m:70,d:1,o:'A3',c:'Afrontar',act:'Incorporar productores aragoneses (aceite del Bajo Aragón, legumbres, ternasco) con compras conjuntas.'}],
+ sim:{tienda:22000,online:4000,horeca:5000,margen:38,delay:30,caida:0,rampa:true},
+ fijos:[
+  {n:'Alquiler del local',v:1650},{n:'Suministros y frío industrial',v:450},
+  {n:'Personal (2 socios trabajadores + 1 dependiente, con S. Social)',v:6200},
+  {n:'Gestoría, seguros y licencias',v:350},{n:'Marketing, talleres y WhatsApp',v:300},
+  {n:'Software, web, TPV y comisiones',v:250},{n:'Reparto online y logística de envases',v:400},
+  {n:'Mantenimiento y otros',v:200}]};
+const SCEN={
+ base:{tienda:22000,online:4000,horeca:5000,margen:38,delay:30,caida:0},
+ pes:{tienda:20000,online:3500,horeca:4500,margen:35,delay:60,caida:-30},
+ opt:{tienda:26000,online:6000,horeca:6000,margen:40,delay:15,caida:0}};
+
+const clone=o=>JSON.parse(JSON.stringify(o));
+const KEY='weight-bsc-v1';
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.kpis||!S.sim||!S.fijos)S=clone(DEF);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- KPI logic ---------- */
+const comp=k=>{if(!(k.m>0)||!(k.a>=0))return 0;return k.d>0?k.a/k.m:(k.a>0?k.m/k.a:2)};
+const light=k=>{const c=comp(k);return c>=1?'g':c>=.9?'a':'r'};
+const LBL={g:'En meta',a:'Precaución',r:'Desviación crítica'};
+const fmtK=(v,u)=>u==='€'?fmtE(v,v%1?2:0):fmtN(v,v%1?1:0)+(u==='%'?' %':' '+u);
+
+function kpiCard(k){return `<div class="box p-4" >
+ <div class="flex items-start justify-between gap-3"><p class="font-semibold leading-snug">${k.n}</p><span class="dot ${light(k)}" id="dt-${k.id}" role="img" aria-label="${LBL[light(k)]}"></span></div>
+ <div class="grid grid-cols-2 gap-2 mt-3">
+  <label class="text-[13px] text-muted">Actual (${k.u})<input class="kin mt-1" type="number" step="any" inputmode="decimal" data-k="${k.id}" data-f="a" value="${k.a}"></label>
+  <label class="text-[13px] text-muted">Meta ${k.d<0?'(máx.)':'(mín.)'}<input class="kin mt-1" type="number" step="any" inputmode="decimal" data-k="${k.id}" data-f="m" value="${k.m}"></label></div>
+ <div class="flex items-center justify-between mt-3 text-sm"><span class="pill ${light(k)}" id="lb-${k.id}">${LBL[light(k)]}</span><span class="num font-bold" id="pc-${k.id}">${fmtN(comp(k)*100,1)} %</span></div>
+ <div class="bar mt-2 ${light(k)}" id="br-${k.id}"><i style="width:${Math.min(100,comp(k)*100)}%"></i></div></div>`}
+
+function renderPersp(){
+ $('#persp').innerHTML=Object.keys(P).map(p=>`<div><div class="flex items-center gap-2 mb-3"><i data-lucide="${P[p].ic}" class="text-forest"></i><h2 class="text-xl">${P[p].n}</h2><span class="ml-auto num text-sm font-bold text-muted" id="pp-${p}"></span></div>
+ <div class="grid sm:grid-cols-2 gap-3">${S.kpis.filter(k=>k.p===p).map(kpiCard).join('')}</div></div>`).join('');
+}
+function updKpi(k){const l=light(k),c=comp(k);
+ $('#dt-'+k.id).className='dot '+l;$('#dt-'+k.id).setAttribute('aria-label',LBL[l]);
+ const lb=$('#lb-'+k.id);lb.className='pill '+l;lb.textContent=LBL[l];
+ $('#pc-'+k.id).textContent=fmtN(c*100,1)+' %';
+ const br=$('#br-'+k.id);br.className='bar mt-2 '+l;br.firstElementChild.style.width=Math.min(100,c*100)+'%';}
+const pAvg=p=>{const ks=S.kpis.filter(k=>k.p===p);return ks.reduce((s,k)=>s+Math.min(1,comp(k)),0)/ks.length*100};
+
+let radar;
+function renderSummary(){
+ const g=S.kpis.reduce((s,k)=>s+Math.min(1,comp(k)),0)/S.kpis.length*100;
+ $('#gidx').textContent=fmtN(g,1)+' %';
+ const n={g:0,a:0,r:0};S.kpis.forEach(k=>n[light(k)]++);
+ $('#counts').innerHTML=['g','a','r'].map(x=>`<div class="px-3 py-2 rounded-md border border-line min-w-[72px]"><span class="dot ${x} inline-block"></span><p class="font-display font-semibold text-2xl num">${n[x]}</p><p class="text-[13px] text-muted">${{g:'En meta',a:'Ámbar',r:'Rojo'}[x]}</p></div>`).join('');
+ Object.keys(P).forEach(p=>{const e=$('#pp-'+p);if(e)e.textContent=fmtN(pAvg(p),1)+' %'});
+ const data=Object.keys(P).map(pAvg);
+ if(window.Chart){
+  if(!radar){radar=new Chart($('#cRadar'),{type:'radar',data:{labels:['Financiera','Clientes','Procesos','Aprendizaje'],datasets:[{label:'Cumplimiento %',data,fill:true}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{r:{min:50,max:100,ticks:{stepSize:10,display:false}}}}})}
+  else{radar.data.datasets[0].data=data;radar.update()}
+  styleRadar();
+ }
+ const bad=S.kpis.filter(k=>light(k)!=='g').sort((x,y)=>comp(x)-comp(y));
+ $('#alerts').innerHTML=bad.length?bad.map(k=>{const l=light(k);return `<div class="p-3 border border-line rounded-md" style="border-left:3px solid var(--${l==='r'?'bad':'warn'})">
+  <div class="flex flex-wrap items-center gap-2"><span class="dot ${l}"></span><b>${k.n}</b><span class="num text-sm text-muted ml-auto">${fmtK(k.a,k.u)} / meta ${fmtK(k.m,k.u)}</span></div>
+  <p class="text-sm mt-1"><span class="pill mr-1" style="color:var(--terra)">CAME · ${k.c}</span>${k.act}</p></div>`}).join(''):'<p class="text-muted">Todos los indicadores están en meta. Sin acciones correctivas pendientes.</p>';
+ if(mapReady)paintMap();
+}
+function styleRadar(){if(!radar)return;const f=css('--forest'),i=css('--muted'),l=css('--line');
+ const ds=radar.data.datasets[0];ds.borderColor=f;ds.backgroundColor=css('--forest',.2);ds.pointBackgroundColor=f;
+ const r=radar.options.scales.r;r.grid={color:l};r.angleLines={color:l};r.pointLabels={color:css('--ink'),font:{family:'Inter, system-ui, sans-serif',size:13,weight:'600'}};r.ticks.color=i;radar.update('none')}
+
+$('#persp').addEventListener('input',e=>{const t=e.target;if(!t.dataset.k)return;const v=parseFloat(t.value);if(!isFinite(v))return;
+ const k=S.kpis.find(x=>x.id===t.dataset.k);k[t.dataset.f]=v;updKpi(k);renderSummary();save()});
+
+/* ---------- Simulator ---------- */
+const fixedTotal=()=>r2(S.fijos.reduce((s,f)=>s+(+f.v||0),0));
+function simulate(){
+ const s=S.sim,F=fixedTotal(),rows=[];let saldo=13500;const H=[];
+ const full=Math.floor(s.delay/30),fr=(s.delay-full*30)/30;
+ for(let i=0;i<12;i++){
+  const f=(s.rampa?([.75,.85,.95][i]??1):1)*(i===11?1.1:1)*((i===6||i===7)?1+s.caida/100:1);
+  const t=r2(s.tienda*f),o=r2(s.online*f),h=r2(s.horeca*f);H.push(h);
+  const ing=r2(t+o+h),cv=r2(ing*(1-s.margen/100)),mb=r2(ing-cv),eb=r2(mb-F),ebit=r2(eb-AMORT);
+  const cobH=r2((1-fr)*(H[i-full]||0)+fr*(H[i-full-1]||0));
+  const neto=r2(t+o+cobH-cv-F);saldo=r2(saldo+neto);
+  rows.push({m:MES[i],t,o,h,ing,cv,mb,F,eb,ebit,cobH,cobTO:r2(t+o),neto,saldo});
+ }
+ const sum=k=>r2(rows.reduce((a,r)=>a+r[k],0));
+ const T={ing:sum('ing'),cv:sum('cv'),mb:sum('mb'),F:sum('F'),eb:sum('eb'),am:r2(AMORT*12),ebit:sum('ebit'),h:sum('h'),cobH:sum('cobH')};
+ T.is=T.ebit>0?r2(T.ebit*.15):0;T.neto=r2(T.ebit-T.is);T.pend=r2(T.h-T.cobH);
+ const mn=rows.reduce((a,r)=>r.saldo<a.saldo?r:a,rows[0]);
+ return {rows,T,F,mn,be:s.margen>0?r2(F/(s.margen/100)):Infinity};
+}
+const CTL=[
+ {k:'tienda',n:'Ventas tienda física',min:0,max:50000,st:500,f:v=>fmtE(v,0)+'/mes'},
+ {k:'online',n:'Ventas online (envases retornables)',min:0,max:15000,st:250,f:v=>fmtE(v,0)+'/mes'},
+ {k:'horeca',n:'Ventas hostelería (Horeca)',min:0,max:20000,st:250,f:v=>fmtE(v,0)+'/mes'},
+ {k:'margen',n:'Margen bruto medio',min:20,max:55,st:.5,f:v=>fmtN(v,1)+' %'},
+ {k:'delay',n:'Plazo de cobro Horeca',min:0,max:60,st:5,f:v=>v+' días'}];
+function renderCtrls(){
+ $('#ctrls').innerHTML=CTL.map(c=>`<label class="block"><span class="flex justify-between gap-2 font-semibold text-sm"><span>${c.n}</span><output class="num text-forest" id="o-${c.k}">${c.f(S.sim[c.k])}</output></span>
+ <input type="range" id="s-${c.k}" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.st}" value="${S.sim[c.k]}"></label>`).join('')+
+ `<div><p class="font-semibold text-sm mb-2">Caída estacional (julio y agosto)</p><div class="flex gap-2" id="caida">${[0,-20,-30].map(v=>`<button class="btn flex-1 justify-center ${S.sim.caida===v?'on':''}" data-c="${v}">${v?v+' %':'Sin caída'}</button>`).join('')}</div></div>
+ <label class="flex items-center gap-3 min-h-[44px] text-sm font-semibold"><input type="checkbox" id="rampa" class="w-5 h-5" style="accent-color:var(--forest)" ${S.sim.rampa?'checked':''}>Rampa de apertura (75/85/95 % ene-mar)</label>
+ <p class="text-[13px] text-muted">Diciembre +10 % por campaña navideña. Proveedores al contado. Costes fijos: <b class="num" id="fxs"></b> (editables en «Inversión y equilibrio»).</p>`;
+}
+$('#ctrls').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S.sim[k]=+e.target.value;$('#o-'+k).textContent=CTL.find(c=>c.k===k).f(S.sim[k]);markScen();runSim()});
+$('#ctrls').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;S.sim.caida=+b.dataset.c;$$('#caida .btn').forEach(x=>x.classList.toggle('on',x===b));markScen();runSim()});
+$('#ctrls').addEventListener('change',e=>{if(e.target.id==='rampa'){S.sim.rampa=e.target.checked;runSim()}});
+$('#scen').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;Object.assign(S.sim,SCEN[b.dataset.s]);renderCtrls();markScen();runSim()});
+function markScen(){$$('#scen .btn').forEach(b=>{const sc=SCEN[b.dataset.s];b.classList.toggle('on',Object.keys(sc).every(k=>S.sim[k]===sc[k]))})}
+
+let cCash,cPyg,cBe,cCap;
+const tick=()=>({color:css('--muted'),font:{family:'Inter, system-ui, sans-serif',size:12}});
+const grid=()=>({color:css('--hair')});
+const kfmt=v=>Math.abs(v)>=1000?fmtN(v/1000,0)+' k€':fmtN(v,0)+' €';
+function runSim(){
+ const R=simulate(),{rows,T,mn}=R;save();
+ const fx=$('#fxs');if(fx)fx.textContent=fmtE(R.F);
+ const card=(l,v,sub,c='')=>`<div class="box p-4"><p class="lbl">${l}</p><p class="font-display text-xl sm:text-[22px] num mt-1 ${c}">${v}</p><p class="text-[13px] text-muted">${sub}</p></div>`;
+ $('#simk').innerHTML=card('Ventas año 1',fmtE(T.ing,0),'media '+fmtE(T.ing/12,0)+'/mes')+card('EBITDA año 1',fmtE(T.eb,0),'margen EBITDA '+fmtN(T.ing?T.eb/T.ing*100:0,1)+' %',T.eb<0?'r':'')
+  +card('Caja a 31 dic',fmtE(rows[11].saldo,0),'pendiente cobro Horeca '+fmtE(T.pend,0),rows[11].saldo<0?'r':'')+card('Caja mínima',fmtE(mn.saldo,0),'en '+mn.m,mn.saldo<0?'r':'');
+ const need=mn.saldo<0?Math.ceil((-mn.saldo+3000)/1000)*1000:0;
+ $('#icoWarn').innerHTML=need?`<div class="rounded-lg p-4 flex gap-3 items-start" style="background:color-mix(in srgb,var(--bad) 14%,var(--card));border:1px solid var(--bad)"><i data-lucide="triangle-alert" class="r shrink-0"></i><div><b class="r">La caja entra en números rojos en ${rows.find(r=>r.saldo<0).m} (mínimo ${fmtE(mn.saldo)} en ${mn.m}).</b><p class="text-sm mt-1">Se recomienda solicitar una línea ICO o póliza de crédito de al menos <b class="num">${fmtE(need,0)}</b> (déficit máximo + 3.000 € de margen) y activar el plan de cobro Horeca.</p></div></div>`
+  :`<div class="rounded-lg p-4 flex gap-3 items-center" style="background:color-mix(in srgb,var(--ok) 12%,var(--card));border:1px solid var(--ok)"><i data-lucide="shield-check" class="g shrink-0"></i><p class="text-sm"><b class="g">Tesorería positiva los 12 meses.</b> No se necesita financiación externa en este escenario.</p></div>`;
+ if(window.Chart){
+  const ok=css('--forest'),bad=css('--bad'),ink=css('--ink'),ter=css('--terra'),sl=css('--slate');
+  const sc={x:{ticks:tick(),grid:{display:false}},y:{ticks:{...tick(),callback:kfmt},grid:{...grid(),color:c=>c.tick.value===0?'#9CA3AF':css('--hair')}}};
+  const tip={callbacks:{label:c=>c.dataset.label+': '+fmtE(c.raw)}};
+  const cashD=[{type:'bar',label:'Saldo de caja',data:rows.map(r=>r.saldo),backgroundColor:rows.map(r=>r.saldo<0?bad:ok),borderRadius:2,maxBarThickness:36,order:2},
+   {type:'line',label:'Flujo neto del mes',data:rows.map(r=>r.neto),borderColor:css('--slate'),backgroundColor:css('--slate'),borderWidth:1.5,tension:.3,pointRadius:3,order:1}];
+  if(!cCash)cCash=new Chart($('#cCash'),{data:{labels:MES,datasets:cashD},options:{maintainAspectRatio:false,scales:sc,plugins:{tooltip:tip,legend:{labels:{color:ink,font:{family:'Inter, system-ui, sans-serif'}}}}}});
+  else{cCash.data.datasets.forEach((d,i)=>{d.data=cashD[i].data;d.backgroundColor=cashD[i].backgroundColor;d.borderColor=cashD[i].borderColor});cCash.update()}
+  const pD=[{type:'bar',label:'Ingresos',data:rows.map(r=>r.ing),backgroundColor:ok,borderRadius:2,order:2},{type:'bar',label:'Coste de ventas',data:rows.map(r=>r.cv),backgroundColor:'#94A3B8',borderRadius:2,order:2},
+   {type:'bar',label:'Gastos fijos',data:rows.map(r=>r.F),backgroundColor:css('--sand'),borderRadius:2,order:2},{type:'line',label:'EBITDA',data:rows.map(r=>r.eb),borderColor:ink,backgroundColor:ink,tension:.3,pointRadius:3,order:1}];
+  if(!cPyg)cPyg=new Chart($('#cPyg'),{data:{labels:MES,datasets:pD},options:{maintainAspectRatio:false,scales:sc,plugins:{tooltip:tip,legend:{labels:{color:ink,font:{family:'Inter, system-ui, sans-serif'}}}}}});
+  else{cPyg.data.datasets.forEach((d,i)=>d.data=pD[i].data);cPyg.update()}
+ }
+ const pct=v=>T.ing?fmtN(v/T.ing*100,1)+' %':'–';T.is=T.is||0;
+ const L=[['Ingresos (tienda + online + Horeca)',T.ing],['− Coste de ventas',-T.cv],['= Margen bruto',T.mb,1],['− Gastos fijos',-T.F],['= EBITDA',T.eb,1],['− Amortización del inmovilizado',-T.am],['= Resultado de explotación (BAI, sin deuda)',T.ebit,1],['− Impuesto de Sociedades (15 %, empresa de nueva creación)',T.is?-T.is:0],['= Resultado neto',T.neto,2]];
+ $('#tPyg').innerHTML=`<table class="stack"><thead><tr><th>Concepto (año 1)</th><th class="n">Anual</th><th class="n">Media mensual</th><th class="n">% s/ventas</th></tr></thead><tbody>${L.map(([n,v,b])=>`<tr class="${b===2?'tot':b?'sub':''}"><td>${n}</td><td class="n ${v<0&&b?'r':''}" >${fmtE(v)}</td><td class="n">${fmtE(r2(v/12))}</td><td class="n">${pct(b?v:Math.abs(v))}</td></tr>`).join('')}</tbody></table>
+  <p class="text-[13px] text-muted mt-2">Comprobación: ${fmtE(T.ing)} − ${fmtE(T.cv)} − ${fmtE(T.F)} = ${fmtE(r2(T.ing-T.cv-T.F))} ${r2(T.ing-T.cv-T.F)===T.eb?'✓ cuadra al céntimo':'✗'} · Amortización mensual ${fmtE(AMORT)}.</p>`;
+ const th=a=>`<thead><tr>${a.map((x,i)=>`<th class="${i?'n':''}">${x}</th>`).join('')}</tr></thead>`;
+ $('#tCash').innerHTML=`<table>${th(['Mes','Cobros tienda+online','Cobros Horeca','Pagos proveedores','Costes fijos','Flujo neto','Saldo final'])}<tbody>${rows.map(r=>`<tr><td>${r.m}</td><td class="n">${fmtE(r.cobTO)}</td><td class="n">${fmtE(r.cobH)}</td><td class="n">−${fmtE(r.cv)}</td><td class="n">−${fmtE(r.F)}</td><td class="n ${r.neto<0?'r':''}">${fmtE(r.neto)}</td><td class="n ${r.saldo<0?'r':''}" style="font-weight:700">${fmtE(r.saldo)}</td></tr>`).join('')}</tbody></table>`;
+ $('#tPygM').innerHTML=`<table>${th(['Mes','Tienda','Online','Horeca','Ingresos','Coste ventas','Margen bruto','Gastos fijos','EBITDA'])}<tbody>${rows.map(r=>`<tr><td>${r.m}</td>${[r.t,r.o,r.h,r.ing,r.cv,r.mb,r.F,r.eb].map(v=>`<td class="n ${v<0?'r':''}">${fmtE(v)}</td>`).join('')}</tr>`).join('')}<tr class="tot"><td>Total</td>${['t','o','h','ing','cv','mb','F','eb'].map(k=>`<td class="n">${fmtE(r2(rows.reduce((a,r)=>a+r[k],0)))}</td>`).join('')}</tr></tbody></table>`;
+ renderBE(R);icons();
+}
+
+/* ---------- CAPEX & break-even ---------- */
+function renderCapex(){
+ const tot=CAPEX.reduce((s,c)=>s+c.v,0),inv=tot-13500;
+ $('#tCapex').innerHTML=`<table class="stack"><thead><tr><th>Partida</th><th class="n">Importe</th><th class="n">% capital</th><th class="n">Vida útil</th><th class="n">Amort./mes</th></tr></thead><tbody>
+ ${CAPEX.map((c,i)=>`<tr><td><span class="inline-block w-2.5 h-2.5 rounded-sm mr-2" style="background:${capCol(i)}"></span>${c.n}</td><td class="n">${fmtE(c.v)}</td><td class="n">${fmtN(c.v/tot*100,2)} %</td><td class="n">${c.vu?c.vu+' años':'–'}</td><td class="n">${c.vu?fmtE(r2(c.v/(c.vu*12))):'–'}</td></tr>`).join('')}
+ <tr class="sub"><td>Inversión inicial desembolsada</td><td class="n">${fmtE(inv)}</td><td class="n">${fmtN(inv/tot*100,2)} %</td><td></td><td></td></tr>
+ <tr class="tot"><td>Total = Capital social</td><td class="n">${fmtE(tot)}</td><td class="n">100,00 %</td><td></td><td class="n">${fmtE(AMORT)}</td></tr></tbody></table>`;
+ $('#tSoc').innerHTML=`<table><thead><tr><th>Socio</th><th class="n">Aportación</th><th class="n">%</th></tr></thead><tbody>${['A','B','C','D','E'].map(x=>`<tr><td>Socio ${x}</td><td class="n">${fmtE(20000)}</td><td class="n">20 %</td></tr>`).join('')}<tr class="tot"><td>Capital social</td><td class="n">${fmtE(100000)}</td><td class="n">100 %</td></tr></tbody></table><p class="text-[13px] text-muted mt-2">Fondos propios 100 % · Deuda bancaria 0 € · Ratio de endeudamiento 0.</p>`;
+ if(window.Chart&&!cCap)cCap=new Chart($('#cCapex'),{type:'doughnut',data:{labels:CAPEX.map(c=>c.n),datasets:[{data:CAPEX.map(c=>c.v),backgroundColor:CAPEX.map((c,i)=>capCol(i)),borderWidth:0,spacing:1,hoverOffset:4}]},
+  options:{maintainAspectRatio:false,cutout:'80%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+fmtE(c.raw)+' ('+fmtN(c.raw/1000,1)+' %)'}}}},
+  plugins:[{id:'ctr',afterDraw(ch){const{ctx,chartArea:a}=ch;ctx.save();ctx.textAlign='center';ctx.fillStyle=css('--ink');ctx.font='600 20px "Plus Jakarta Sans", Inter, sans-serif';ctx.fillText('100.000 €',(a.left+a.right)/2,(a.top+a.bottom)/2+4);ctx.font='600 12px Inter, system-ui, sans-serif';ctx.fillStyle=css('--muted');ctx.fillText('capital social',(a.left+a.right)/2,(a.top+a.bottom)/2+22);ctx.restore()}}]});
+}
+function capCol(i){const c=['#64748B','#14532D','#2F6B47','#4F8A63','#334155','#94A3B8','#CBD5E1','#7FA88A','#C8B58A','#E4D8B9'];return c[i%c.length]}
+function renderFixed(){
+ $('#fixed').innerHTML=S.fijos.map((f,i)=>`<label class="text-sm font-semibold">${f.n}<input class="kin mt-1" type="number" min="0" step="10" inputmode="decimal" data-i="${i}" value="${f.v}"></label>`).join('');
+ $('#fixedTot').textContent=fmtE(fixedTotal());
+}
+$('#fixed').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;const v=parseFloat(e.target.value);S.fijos[i].v=isFinite(v)&&v>=0?v:0;$('#fixedTot').textContent=fmtE(fixedTotal());runSim()});
+function renderBE(R){
+ const s=S.sim,ventas=r2(s.tienda+s.online+s.horeca),be=R.be,seg=isFinite(be)&&ventas?(ventas-be)/ventas*100:0;
+ const row=(l,v,c='')=>`<div class="rounded-md p-3 border border-line"><p class="lbl">${l}</p><p class="font-display font-semibold text-2xl num ${c}">${v}</p></div>`;
+ const pay=R.T.eb>0?fmtN(86500/(R.T.eb/12),1)+' meses':'No se recupera';
+ $('#be').innerHTML=row('Punto de equilibrio mensual',isFinite(be)?fmtE(be):'–','text-forest')+row('Ventas diarias necesarias (26 días)',isFinite(be)?fmtE(r2(be/26)):'–')
+  +row('Ventas de régimen del escenario',fmtE(ventas))+row('Margen de seguridad',fmtN(seg,1)+' %',seg<0?'r':'g')+row('Recuperación de la inversión (86.500 €)',pay);
+ if(!window.Chart||!isFinite(be))return;
+ const max=Math.max(60000,Math.ceil(Math.max(be,ventas)*1.3/5000)*5000),xs=[];for(let x=0;x<=max;x+=max/20)xs.push(x);
+ const m=s.margen/100,F=R.F;
+ const ds=[{label:'Ingresos',data:xs.map(x=>({x,y:x})),borderColor:css('--forest'),pointRadius:0},{label:'Costes totales',data:xs.map(x=>({x,y:F+x*(1-m)})),borderColor:css('--sand'),borderWidth:2,pointRadius:0},
+  {label:'Punto de equilibrio',data:[{x:be,y:be}],borderColor:css('--ink'),backgroundColor:css('--ink'),pointRadius:7,showLine:false},{label:'Ventas escenario',data:[{x:ventas,y:ventas}],borderColor:css('--slate'),backgroundColor:css('--card'),pointRadius:7,pointBorderWidth:3,showLine:false}];
+ if(!cBe)cBe=new Chart($('#cBe'),{type:'line',data:{datasets:ds},options:{maintainAspectRatio:false,parsing:true,scales:{x:{type:'linear',min:0,max,ticks:{...tick(),callback:kfmt},grid:grid(),title:{display:true,text:'Ventas mensuales',color:css('--muted')}},y:{min:0,ticks:{...tick(),callback:kfmt},grid:grid()}},plugins:{legend:{labels:{color:css('--ink'),font:{family:'Inter, system-ui, sans-serif'}}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmtE(c.raw.y)}}}}});
+ else{cBe.data.datasets.forEach((d,i)=>d.data=ds[i].data);cBe.options.scales.x.max=max;cBe.update()}
+}
+
+/* ---------- Strategic map ---------- */
+const OBJ={
+ F1:{n:'Aumentar el ticket medio',p:'fin',l:'Crecimiento de ingresos',r:'Director Comercial',f:'Ventas de tienda ÷ nº de tickets',fr:'Mensual',k:'ticket',i:'Packs de receta de aprovechamiento y venta cruzada en el mostrador de frescos'},
+ F3:{n:'Maximizar la rentabilidad',p:'fin',l:'Productividad',r:'Gerente',f:'EBITDA = Margen bruto − Gastos fijos',fr:'Mensual',k:'ebitda',i:'Control presupuestario mensual y revisión del simulador de tesorería'},
+ F2:{n:'Crecer en ventas multicanal',p:'fin',l:'Crecimiento de ingresos',r:'Gerente',f:'Ventas tienda + online + Horeca',fr:'Mensual',k:'ventas',i:'Plan de impulso del canal online y del canal Horeca'},
+ C1:{n:'Fidelizar con tarjeta y talleres',p:'cli',l:'Intimidad con la clientela',r:'Director Comercial',f:'Clientes que repiten en 30 días ÷ clientes activos',fr:'Mensual',k:'recur',i:'Talleres mensuales de cocina de aprovechamiento y avisos WhatsApp de temporada'},
+ C2:{n:'Ofrecer una experiencia personalizada',p:'cli',l:'Intimidad con la clientela',r:'Director Comercial',f:'NPS = % promotores − % detractores',fr:'Trimestral',k:'nps',i:'Encuesta NPS en ticket digital y recetas personalizadas según historial'},
+ C3:{n:'Captar la hostelería del centro',p:'cli',l:'Crecimiento de ingresos',r:'Director Comercial',f:'Nº de clientes Horeca con compra en el mes',fr:'Mensual',k:'horeca',i:'Ruta comercial por el Casco Histórico y El Coso'},
+ P1:{n:'Reducir merma y agilizar el pesaje',p:'pro',l:'Excelencia operativa',r:'Director de Operaciones',f:'Merma en € ÷ ventas de frescos en €',fr:'Semanal',k:'merma',i:'Protocolo FIFO, pedidos ajustados y taras guardadas en tarjeta'},
+ P2:{n:'Logística online con envases retornables',p:'pro',l:'Excelencia operativa',r:'Director de Operaciones',f:'Envases devueltos ÷ envases entregados',fr:'Mensual',k:'envases',i:'Sistema de depósito y recogida en la siguiente entrega'},
+ P3:{n:'Gestionar el cobro Horeca',p:'pro',l:'Productividad',r:'Gerente',f:'(Saldo clientes Horeca ÷ ventas Horeca) × 30',fr:'Mensual',k:'pmc',i:'Descuento por pronto pago y domiciliación SEPA'},
+ A1:{n:'Formar al equipo en producto fresco',p:'apr',l:'Capital humano',r:'Director de Operaciones',f:'Horas de formación ÷ nº de personas',fr:'Trimestral',k:'formacion',i:'Plan de formación con proveedores de carne y pescado'},
+ A2:{n:'Digitalizar la relación con el cliente',p:'apr',l:'Capital de información',r:'Director Comercial',f:'Tickets con tarjeta ÷ tickets totales',fr:'Mensual',k:'crm',i:'CRM de fidelización con historial y control de taras'},
+ A3:{n:'Consolidar la red de proveedores locales',p:'apr',l:'Capital organizativo',r:'Director de Operaciones',f:'Compras a menos de 100 km ÷ compras totales',fr:'Trimestral',k:'local',i:'Acuerdos con productores aragoneses y compras conjuntas'}};
+const EDG=[['A1','P1'],['A3','P1'],['A2','P2'],['A2','C1'],['A3','C3'],['P1','C1'],['P1','F3'],['P2','C2'],['P3','F3'],['C1','F1'],['C2','F2'],['C3','F2'],['F1','F3'],['F2','F3']];
+const ROWS=[['fin',['F1','F3','F2']],['cli',['C1','C2','C3']],['pro',['P1','P2','P3']],['apr',['A1','A2','A3']]];
+let sel='A1',mapReady=false;
+function renderMap(){
+ $('#map').innerHTML=`<svg id="msvg" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></svg>`+ROWS.map(([p,ids])=>`<div class="relative mb-6 last:mb-0">
+  <p class="lbl mb-2 flex items-center gap-2" style="color:var(--forest)"><i data-lucide="${P[p].ic}"></i>${P[p].n}</p>
+  <div class="grid grid-cols-3 gap-3 sm:gap-8">${ids.map(id=>`<button class="node" id="n-${id}" data-o="${id}"><span class="flex items-start gap-2"><span class="dot mt-0.5" id="nd-${id}" style="width:10px;height:10px"></span><span>${OBJ[id].n}</span></span></button>`).join('')}</div></div>`).join('');
+ mapReady=true;paintMap();
+}
+function paintMap(){
+ Object.keys(OBJ).forEach(id=>{const k=S.kpis.find(x=>x.id===OBJ[id].k);$('#nd-'+id).className='dot mt-0.5 '+light(k)});
+ const up=new Set([sel]),dn=new Set([sel]);let ch=true;
+ while(ch){ch=false;EDG.forEach(([a,b])=>{if(up.has(b)&&!up.has(a)){up.add(a);ch=true}if(dn.has(a)&&!dn.has(b)){dn.add(b);ch=true}})}
+ const on=new Set([...up,...dn]);
+ $('#map').classList.add('dim');
+ $$('#map .node').forEach(n=>{n.classList.toggle('hl',on.has(n.dataset.o));n.classList.toggle('sel',n.dataset.o===sel)});
+ drawEdges(on);renderFicha();
+}
+function drawEdges(on){
+ const m=$('#map'),svg=$('#msvg');if(!m||!svg||!m.offsetWidth)return;const mb=m.getBoundingClientRect();
+ const ac=css('--terra'),sl=css('--slate');
+ let h=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${sl}"/></marker><marker id="arh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${ac}"/></marker></defs>`;
+ EDG.forEach(([a,b])=>{const A=$('#n-'+a).getBoundingClientRect(),B=$('#n-'+b).getBoundingClientRect();let d;
+  if(OBJ[a].p===OBJ[b].p){const y=A.top+A.height/2-mb.top,ltr=A.left<B.left;const x1=(ltr?A.right:A.left)-mb.left,x2=(ltr?B.left:B.right)-mb.left;d=`M${x1} ${y}L${x2} ${y}`}
+  else{const off=(EDG.filter(e=>e[1]===b).indexOf(EDG.find(e=>e[0]===a&&e[1]===b))-.5)*10;const x1=A.left+A.width/2-mb.left,y1=A.top-mb.top,x2=B.left+B.width/2-mb.left+off,y2=B.bottom-mb.top,my=(y1+y2)/2;d=`M${x1} ${y1}C${x1} ${my},${x2} ${my},${x2} ${y2}`}
+  const hl=on.has(a)&&on.has(b);h+=`<path class="edge ${hl?'hl':''}" d="${d}" marker-end="url(#${hl?'arh':'ar'})"/>`});
+ svg.innerHTML=h;
+}
+function renderFicha(){
+ const o=OBJ[sel],k=S.kpis.find(x=>x.id===o.k),l=light(k);
+ const causes=EDG.filter(e=>e[1]===sel).map(e=>OBJ[e[0]].n),eff=EDG.filter(e=>e[0]===sel).map(e=>OBJ[e[1]].n);
+ const f=(a,b)=>`<div class="py-2 border-b border-line"><dt class="lbl">${a}</dt><dd class="m-0 font-medium">${b}</dd></div>`;
+ $('#ficha').innerHTML=`<p class="lbl" style="color:var(--forest)">Ficha de objetivo · ${sel}</p><h2 class="mt-1 mb-3" style="font-size:22px!important">${o.n}</h2>
+ <div class="flex items-center gap-2 mb-3 rounded-md p-3 border border-line" style="background:var(--bg)"><span class="dot ${l}"></span><span class="font-semibold">${k.n}</span><span class="num ml-auto font-bold">${fmtK(k.a,k.u)}</span></div>
+ <dl class="m-0">${f('Perspectiva',P[o.p].n)}${f('Línea estratégica',o.l)}${f('Responsable',o.r)}${f('Fórmula del KPI',o.f)}${f('Meta',(k.d<0?'≤ ':'≥ ')+fmtK(k.m,k.u)+` · cumplimiento <span class="${l}">${fmtN(comp(k)*100,1)} %</span>`)}${f('Frecuencia de medición',o.fr)}${f('Iniciativa estratégica',o.i)}
+ ${f('Causa-efecto',(causes.length?'Le impulsan: '+causes.join(', ')+'. ':'')+(eff.length?'Impulsa: '+eff.join(', ')+'.':''))}</dl>`;
+}
+$('#map').addEventListener('click',e=>{const n=e.target.closest('[data-o]');if(!n)return;sel=n.dataset.o;paintMap();if(innerWidth<1280)$('#ficha').scrollIntoView({behavior:'smooth',block:'start'})});
+const mapRO=new ResizeObserver(()=>{if(mapReady)paintMap()});mapRO.observe($('#map'));
+
+/* ---------- Router & reset ---------- */
+const VT={dashboard:['Cuadro de Mando Integral','Semáforo de KPIs por perspectiva'],simulador:['Control de gestión · What-if','Simulador de escenarios y tesorería'],mapa:['Estrategia','Mapa estratégico y fichas de objetivos'],capex:['Estructura financiera','Inversión inicial y punto de equilibrio']};
+function route(){let v=location.hash.slice(1);if(!VT[v])v='dashboard';
+ $$('.view').forEach(x=>x.classList.toggle('act',x.id==='v-'+v));$$('#nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('#crumb').textContent=VT[v][0];$('#vtitle').textContent=VT[v][1];
+ if(v==='mapa')requestAnimationFrame(paintMap);
+ [radar,cCash,cPyg,cBe,cCap].forEach(c=>c&&c.resize());}
+addEventListener('hashchange',route);
+let armed=0;
+$('#reset').addEventListener('click',()=>{const sp=$('#reset span');
+ if(!armed){armed=setTimeout(()=>{armed=0;sp.textContent='Restaurar datos por defecto'},3500);sp.textContent='¿Seguro? Pulsa otra vez';return}
+ clearTimeout(armed);armed=0;S=clone(DEF);save();renderAll();sp.textContent='Datos restaurados';setTimeout(()=>sp.textContent='Restaurar datos por defecto',2000)});
+function renderAll(){renderPersp();renderSummary();renderCtrls();markScen();renderFixed();runSim();icons()}
+if(window.Chart){Chart.defaults.font.family='Inter, system-ui, sans-serif'}
+function retheme(){[radar,cCash,cPyg,cBe,cCap].forEach(c=>c&&c.destroy());radar=cCash=cPyg=cBe=cCap=undefined;renderCapex();renderSummary();runSim()}
+const themeMO=new MutationObserver(retheme);themeMO.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',retheme)}catch(e){}
+renderCapex();renderMap();renderAll();route();
+}
+</script>
+</body>
+</html>
